@@ -10,6 +10,16 @@ High-performance Go Gin microservice suite bridging **WordPress Company Profile*
 
 ---
 
+## Screenshots (Search DSL Console • `http://localhost:8503/`)
+
+| Desktop (`1440×900`) | Laptop (`1024×768`) |
+| :---: | :---: |
+| ![Desktop](./docs/screenshots/desktop.jpg) | ![Laptop](./docs/screenshots/laptop.jpg) |
+| **Tablet (`768×1024`)** | **Mobile (`390×844` • `0px` Overflow)** |
+| ![Tablet](./docs/screenshots/tablet.jpg) | ![Mobile](./docs/screenshots/mobile.jpg) |
+
+---
+
 ## Services
 
 | Service | Port | Key Capabilities |
