@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 	"crypto/hmac"
@@ -78,6 +78,16 @@ func main() {
 
 	hub := &IntegrationHub{}
 	r := gin.Default()
+	r.Use(func(c *gin.Context) {
+		c.Header("Access-Control-Allow-Origin", "*")
+		c.Header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
+		c.Header("Access-Control-Allow-Headers", "Content-Type,X-Correlation-ID,X-Compastian-Signature")
+		if c.Request.Method == http.MethodOptions {
+			c.AbortWithStatus(http.StatusNoContent)
+			return
+		}
+		c.Next()
+	})
 
 	r.GET("/health/live", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": "integration-service"})
