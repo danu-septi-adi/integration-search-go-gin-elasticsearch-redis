@@ -14,9 +14,9 @@ High-performance Go Gin microservice suite bridging **WordPress Company Profile*
 
 | Service | Port | Key Capabilities |
 |---|---|---|
-| `integration/` | `8501` | WordPress form ingress (`contact`, `partnership`, `career`), HMAC verification, `X-Correlation-ID` propagation & routing to Laravel HR/CRM |
-| `webhook/` | `8502` | External webhook ingress, constant-time `HMAC-SHA256` (`hmac.Equal`), 5-min timestamp replay guard, 24h idempotency dedup & Dead-Letter Queue (DLQ) |
-| `search/` | `8503` | **Fluent high-level Elasticsearch Query DSL builder** (`search/dsl.go`) — boosted `multi_match` (`AUTO` fuzziness), `term`/`range` filters, `terms`/`stats` facet aggregations, highlights & live NestJS catalog reindex |
+| `integration/` | `8501` | WordPress form ingress (`contact`, `partnership`, `career`), CORS, HMAC verification, `X-Correlation-ID` propagation & routing to Laravel HR/CRM |
+| `webhook/` | `8502` | External webhook ingress, CORS, constant-time `HMAC-SHA256` (`hmac.Equal`), 5-min timestamp replay guard, 24h idempotency dedup & Dead-Letter Queue (DLQ) |
+| `search/` | `8503` | **Fluent high-level Elasticsearch Query DSL builder** (`search/dsl.go`), CORS, boosted `multi_match` (`AUTO` fuzziness), `term`/`range` filters, `terms`/`stats` facet aggregations, highlights & live NestJS catalog reindex |
 
 ---
 
