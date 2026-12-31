@@ -1,5 +1,7 @@
 # Compastian Group — Integration, Webhook & Search Suite (Go Gin + Elasticsearch + Redis)
 
+**[English](./README.md) · [Bahasa Indonesia](./README.id.md)**
+
 ![Go](https://img.shields.io/badge/Go-Gin%20v1.13-00ADD8?logo=go&logoColor=white)
 ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-8.x%20Query%20DSL-005571?logo=elasticsearch&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7%20Idempotency-DC382D?logo=redis&logoColor=white)
