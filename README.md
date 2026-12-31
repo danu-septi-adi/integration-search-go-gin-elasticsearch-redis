@@ -87,25 +87,49 @@ dsl := NewSearchQueryBuilder(page, size).
 
 ---
 
-## Quick Start (Local)
+## Setup Tutorial
+
+### Option A — With Docker (Recommended)
+
+**Prerequisites:** Docker Desktop / Docker Engine + Compose v2.
+
+```bash
+# 1. Clone repo
+git clone https://github.com/danu-septi-adi/integration-search-go-gin-elasticsearch-redis.git
+cd integration-search-go-gin-elasticsearch-redis
+
+# 2. Create shared ecosystem network (once)
+docker network create compastian_mesh
+
+# 3. Build and start all 3 Go Gin services (8501–8503)
+docker compose up -d --build
+```
+
+### Option B — Without Docker (Local Go)
+
+**Prerequisites:** Go `1.22+` (Elasticsearch & Redis optional — runs cleanly with in-memory DSL evaluator & TTL dedup store).
 
 ```powershell
 # Search API (port 8503) — syncs live from NestJS :8201
-cd search; go run .
+cd search
+go mod download
+go run .
 
 # Webhook Service (port 8502)
-cd webhook; go run .
+cd ..\webhook
+go mod download
+go run .
 
 # Integration API (port 8501)
-cd integration; go run .
+cd ..\integration
+go mod download
+go run .
 ```
 
-## Quick Start (Docker)
-
-```bash
-docker network create compastian_mesh 2>/dev/null || true
-docker compose up -d --build
-```
+### Quick Test
+- `http://localhost:8503/api/v1/search?q=website&maxPrice=2000000`
+- `http://localhost:8503/api/v1/search/facets`
+- `http://localhost:8501/health/ready` • `http://localhost:8502/health/ready`
 
 ## License
 
