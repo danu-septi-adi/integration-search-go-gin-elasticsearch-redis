@@ -1,0 +1,28 @@
+services:
+  go-integration:
+    build: { context: ., args: { SERVICE_DIR: integration } }
+    container_name: compastian-go-integration
+    ports: ["8501:8501"]
+    environment: { REDIS_URL: "redis://redis:6379", RABBITMQ_URL: "amqp://compastian:compastian_dev_rmq@rabbitmq:5672", WP_INTEGRATION_HMAC_SECRET: compastian_dev_hmac_secret_change_in_prod }
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+  go-webhook:
+    build: { context: ., args: { SERVICE_DIR: webhook } }
+    container_name: compastian-go-webhook
+    ports: ["8502:8502"]
+    environment: { REDIS_URL: "redis://redis:6379", POSTGRES_URL: "postgresql://compastian:compastian_dev_pg@postgres:5432/webhook_db" }
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+  go-search:
+    build: { context: ., args: { SERVICE_DIR: search } }
+    container_name: compastian-go-search
+    ports: ["8503:8503"]
+    environment: { ELASTICSEARCH_URL: "http://elasticsearch:9200", REDIS_URL: "redis://redis:6379" }
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+networks:
+  compastian_mesh:
+    external: true

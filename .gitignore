@@ -1,0 +1,6 @@
+# Go
+*.exe
+bin/
+.env
+*.log
+
